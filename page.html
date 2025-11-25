@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UMCRICK - Início</title>
+<style>
+body {margin: 0; font-family: Arial, sans-serif; background-color: #000; color: #fff;}
+.header {display: flex; justify-content: space-between; padding: 10px 20px; background-color: transparent;}
+.header a {color: #fff; text-decoration: none; margin: 0 10px; font-weight: bold;}
+.container {display: flex; height: calc(100vh - 40px);}
+.main {flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 20px;}
+h1 {font-size: 2em; margin-bottom: 20px;}
+.buttons {margin-top: 20px;}
+button {padding: 10px 20px; border: none; border-radius: 5px; font-size: 1em; margin-right: 10px; cursor: pointer;}
+.btn-verde {background-color: #006400; color: #fff;}
+</style>
+</head>
+<body>
+<div class="header">
+<div>UMCRICK</div>
+<div>
+<a href="#" id="btnLogin">Iniciar sessão</a>
+</div>
+</div>
+<div class="container">
+<div class="main">
+<h1>Inicie sessão para acessar à sua conta</h1>
+<div class="buttons">
+<button class="btn-verde" id="btnRegistrar">Registrar</button>
+</div>
+</div>
+</div>
+
+<!-- Modal de Login -->
+<div id="modalLogin" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); align-items:center; justify-content:center;">
+<div style="background:#fff; padding:20px; border-radius:5px; width:300px;">
+<h2>Login</h2>
+<form id="formLogin">
+<input type="email" id="loginEmail" placeholder="Email" required style="width:100%; padding:10px; margin-bottom:10px;"/>
+<input type="password" id="loginSenha" placeholder="Senha" required style="width:100%; padding:10px; margin-bottom:10px;"/>
+<button type="submit" style="width:100%; padding:10px; background:#006400; color:#fff; border:none; border-radius:5px;">Entrar</button>
+</form>
+<button id="fecharLogin" style="margin-top:10px; width:100%; padding:10px; background:#888; color:#fff; border:none; border-radius:5px;">Fechar</button>
+</div>
+</div>
+
+<!-- Modal de Registro -->
+<div id="modalRegistrar" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); align-items:center; justify-content:center;">
+<div style="background:#fff; padding:20px; border-radius:5px; width:300px;">
+<h2>Registrar</h2>
+<form id="formRegistrar">
+<input type="text" id="regNome" placeholder="Nome" required style="width:100%; padding:10px; margin-bottom:10px;"/>
+<input type="email" id="regEmail" placeholder="Email" required style="width:100%; padding:10px; margin-bottom:10px;"/>
+<input type="password" id="regSenha" placeholder="Senha" required style="width:100%; padding:10px; margin-bottom:10px;"/>
+<button type="submit" style="width:100%; padding:10px; background:#006400; color:#fff; border:none; border-radius:5px;">Registrar</button>
+</form>
+<button id="fecharRegistrar" style="margin-top:10px; width:100%; padding:10px; background:#888; color:#fff; border:none; border-radius:5px;">Fechar</button>
+</div>
+</div>
+
+<script>
+const modalLogin = document.getElementById('modalLogin');
+const modalRegistrar = document.getElementById('modalRegistrar');
+
+document.getElementById('btnLogin').addEventListener('click', () => {
+  modalLogin.style.display = 'flex';
+});
+document.getElementById('btnRegistrar').addEventListener('click', () => {
+  modalRegistrar.style.display = 'flex';
+});
+document.getElementById('fecharLogin').addEventListener('click', () => {
+  modalLogin.style.display = 'none';
+});
+document.getElementById('fecharRegistrar').addEventListener('click', () => {
+  modalRegistrar.style.display = 'none';
+});
+
+// Dados de usuários armazenados no localStorage
+let usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
+
+// Login
+document.getElementById('formLogin').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value;
+  const senha = document.getElementById('loginSenha').value;
+  const usuario = usuarios.find(u => u.email === email && u.senha === senha);
+  if (usuario) {
+    alert('Login bem-sucedido! Bem-vindo, ' + usuario.nome);
+    modalLogin.style.display = 'none';
+  } else {
+    alert('Credenciais inválidas!');
+  }
+});
+
+// Registro
+document.getElementById('formRegistrar').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const nome = document.getElementById('regNome').value;
+  const email = document.getElementById('regEmail').value;
+  const senha = document.getElementById('regSenha').value;
+  const existe = usuarios.some(u => u.email === email);
+  if (existe) {
+    alert('Email já cadastrado!');
+  } else {
+    usuarios.push({nome, email, senha});
+    localStorage.setItem('usuarios', JSON.stringify(usuarios));
+    alert('Cadastro realizado com sucesso!');
+    modalRegistrar.style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
